@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('barangs', function (Blueprint $table) {
             $table->id();
             $table->string('nama_barang');
-            $table->integer('id_jenis');
+            $table->foreignId('id_jenis')->constrained('jenis')->cascadeOnDelete()
+                ->cascadeOnUpdate();
             $table->integer('harga');
             $table->integer('stok');
 

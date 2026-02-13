@@ -21,10 +21,11 @@
                         <td>{{ $jenis->nama_jenis }}</td>
                         <td>
                             <a href="{{ route('jenis.show', $jenis->id) }}" class="btn btn-warning">Edit</a>
-                            <form action="{{ route('jenis.destroy', $jenis->id) }}" method="post">
+                            <form action="{{ route('jenis.destroy', $jenis->id) }}" method="post" class="d-inline">
                                 @csrf
                                 @method('delete')
-                                <button type="submit" class="btn btn-danger">Hapus</button>
+                                <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Yakin?')">Hapus</button>
 
                             </form>
 

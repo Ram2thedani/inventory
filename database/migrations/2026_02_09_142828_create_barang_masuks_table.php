@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('barang_masuks', function (Blueprint $table) {
             $table->id();
-            $table->integer('id_barang');
+            $table->foreignId('id_barang')->constrained('barangs') ->cascadeOnDelete()
+      ->cascadeOnUpdate();
             $table->date('tanggal_masuk');
             $table->integer('qty');
             $table->timestamps();
